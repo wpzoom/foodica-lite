@@ -659,11 +659,11 @@ a:hover, a:focus {
 }
 
 .navbar-brand-wpz h2 {
-    font-weight: normal;
-    letter-spacing: -1px;
-    font-family: "Annie Use Your Telescope", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    font-family: "DM Sans", sans-serif;
     line-height: 1.2;
-    font-size: 85px;
+    font-size: 50px;
 }
 
 
@@ -673,11 +673,10 @@ a:hover, a:focus {
 }
 
 .navbar-brand-wpz .site-description {
-    font-family: "Roboto Condensed", sans-serif;
-    text-transform: uppercase;
+    font-family: "Inter", sans-serif;
     font-size: 16px;
-    letter-spacing: 1px;
-    color: #c7c7c7;
+    color: #444;
+    margin-top: 10px;
 }
 
 .inner-wrap {

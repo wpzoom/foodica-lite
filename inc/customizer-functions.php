@@ -181,3 +181,83 @@ function foodica_get_assets_uri( $filename, $filetype, $folder = 'assets/' ) {
 
 	return $assets_uri;
 }
+
+/**
+ * Whether this site keeps the original site title and tagline style.
+ *
+ * Since 1.4.1 new installs get the DM Sans site title and the Inter tagline
+ * used in Foodica Pro. Sites that used Foodica before keep the handwritten
+ * "Annie Use Your Telescope" title, so a theme update doesn't change how
+ * they look. The answer is stored once, the first time it is asked.
+ *
+ * @since 1.4.1
+ *
+ * @return bool
+ */
+function foodica_has_classic_site_title() {
+	static $classic = null;
+
+	if ( null !== $classic ) {
+		return (bool) apply_filters( 'foodica_classic_site_title', $classic );
+	}
+
+	$style = get_option( 'foodica_site_title_style' );
+
+	if ( 'classic' !== $style && 'modern' !== $style ) {
+		$style = foodica_was_in_use_before_141() ? 'classic' : 'modern';
+		update_option( 'foodica_site_title_style', $style );
+	}
+
+	$classic = 'classic' === $style;
+
+	return (bool) apply_filters( 'foodica_classic_site_title', $classic );
+}
+
+/**
+ * Whether Foodica was in use on this site before version 1.4.1.
+ *
+ * @since 1.4.1
+ *
+ * @return bool
+ */
+function foodica_was_in_use_before_141() {
+	// Set by the review notice on the first load of any older version.
+	$installed = (int) get_option( 'foodica_theme_installed_time' );
+	if ( $installed && $installed < time() - HOUR_IN_SECONDS ) {
+		return true;
+	}
+
+	if ( false !== get_option( 'foodica_notice_welcome' ) || false !== get_option( 'foodica_admin_notices' ) ) {
+		return true;
+	}
+
+	// Anything saved in the Customizer besides what WordPress adds on activation.
+	$mods = get_option( 'theme_mods_' . get_option( 'stylesheet' ) );
+	if ( is_array( $mods ) ) {
+		$mods = array_diff_key( $mods, array_flip( array( 0, 'sidebars_widgets', 'nav_menu_locations', 'custom_css_post_id' ) ) );
+		if ( ! empty( $mods ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Keep the original site title and tagline sizes on sites that had them.
+ *
+ * @since 1.4.1
+ */
+function foodica_classic_site_title_css() {
+	if ( ! foodica_has_classic_site_title() ) {
+		return;
+	}
+
+	$css = '.navbar-brand-wpz h2 { letter-spacing: -1px; font-size: 85px; }
+.navbar-brand-wpz .site-description { text-transform: uppercase; letter-spacing: 1px; color: #c7c7c7; margin-top: 0; }
+@media screen and (max-width: 768px) { .navbar-brand-wpz h2 { font-size: 60px !important; letter-spacing: 0; } }
+@media screen and (max-width: 640px) { .navbar-brand-wpz .site-description { font-size: 16px; } }';
+
+	wp_add_inline_style( 'foodica-style-mobile', $css );
+}
+add_action( 'wp_enqueue_scripts', 'foodica_classic_site_title_css', 20 );

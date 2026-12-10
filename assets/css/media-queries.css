@@ -135,8 +135,7 @@ add your styles in Customizer > Additional CSS.
     }
 
     .navbar-brand-wpz h2  {
-        font-size: 60px !important;
-        letter-spacing: 0;
+        font-size: 36px !important;
     }
 
     .slicknav_btn {
@@ -388,6 +387,14 @@ add your styles in Customizer > Additional CSS.
 }
 
 @media screen and (max-width: 640px) {
+
+    .navbar-brand-wpz h2  {
+        font-size: 26px !important;
+    }
+
+    .navbar-brand-wpz .site-description {
+        font-size: 14px;
+    }
 
     .woocommerce ul.products li.product,
     .woocommerce-page ul.products li.product {

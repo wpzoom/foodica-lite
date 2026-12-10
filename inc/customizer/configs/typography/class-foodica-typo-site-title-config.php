@@ -40,7 +40,7 @@ class Foodica_Typo_Site_Title_Config {
 					'args' => array(
 						'transport'         => 'postMessage',
 						'sanitize_callback' => 'sanitize_text_field',
-						'default'           => "'Annie Use Your Telescope', sans-serif",
+						'default'           => foodica_has_classic_site_title() ? "'Annie Use Your Telescope', sans-serif" : "'DM Sans', sans-serif",
 					),
 				),
 				array(
@@ -48,7 +48,7 @@ class Foodica_Typo_Site_Title_Config {
 					'args' => array(
 						'transport'         => 'postMessage',
 						'sanitize_callback' => 'foodica_sanitize_font_variant',
-						'default'           => '400',
+						'default'           => foodica_has_classic_site_title() ? '400' : '600',
 					),
 				),
 				array(
@@ -62,7 +62,7 @@ class Foodica_Typo_Site_Title_Config {
 				array(
 					'id'   => 'title-font-weight',
 					'args' => array(
-						'default'           => '400',
+						'default'           => foodica_has_classic_site_title() ? '400' : '600',
 						'transport'         => 'postMessage',
 						'sanitize_callback' => 'foodica_sanitize_font_weight',
 					),

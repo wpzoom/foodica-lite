@@ -40,7 +40,7 @@ class Foodica_Typo_Site_Description_Config {
 					'args' => array(
 						'transport'         => 'postMessage',
 						'sanitize_callback' => 'sanitize_text_field',
-						'default'           => "'Roboto Condensed', sans-serif",
+						'default'           => foodica_has_classic_site_title() ? "'Roboto Condensed', sans-serif" : "'Inter', sans-serif",
 					),
 				),
 				array(
