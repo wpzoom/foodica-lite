@@ -369,6 +369,43 @@ function foodica_display_theme_page() {
 
                                     <div class="theme-info-wrap">
 
+                                        <?php
+                                        // WPZOOM AI Connect: the shared AI card (mark, prompts as chat messages, one-click install or "Open AI Connect").
+                                        // Only where it can run (WordPress 6.9+, the Abilities API).
+                                        if ( class_exists( 'WPZOOM_AI_Connect_Installer' ) && 'unsupported' !== WPZOOM_AI_Connect_Installer::state() ) {
+                                            echo '<style>.theme-info-wrap > .wpzoom-aic-card{max-width:none;margin:0 0 32px}</style>';
+                                            WPZOOM_AI_Connect_Installer::card(
+                                                array(
+                                                    'source'  => 'foodica-theme-dashboard',
+                                                    'title'   => __( 'Edit your site with AI', 'foodica' ),
+                                                    'text'    => __( 'Connect Claude or ChatGPT to your site with the free WPZOOM AI Connect plugin, then just ask. It asks before it changes anything.', 'foodica' ),
+                                                    'prompts' => array(
+                                                        __( 'Switch my site to a darker color palette.', 'foodica' ),
+                                                        __( 'Replace the demo text on my homepage with copy for my bakery.', 'foodica' ),
+                                                        __( 'Add a team section to my About page.', 'foodica' ),
+                                                    ),
+                                                    'labels'  => array(
+                                                        'install'           => __( 'Install AI Connect', 'foodica' ),
+                                                        'activate'          => __( 'Activate AI Connect', 'foodica' ),
+                                                        'open'              => __( 'Open AI Connect', 'foodica' ),
+                                                        'installing'        => __( 'Installing AI Connect…', 'foodica' ),
+                                                        'activating'        => __( 'Activating…', 'foodica' ),
+                                                        'done'              => __( 'Done. Opening AI Connect…', 'foodica' ),
+                                                        'failed'            => __( 'That did not work:', 'foodica' ),
+                                                        'fallback'          => __( 'Install it from WordPress instead', 'foodica' ),
+                                                        'error_unsupported' => __( 'WPZOOM AI Connect needs WordPress 6.9 or newer.', 'foodica' ),
+                                                        'error_install'     => __( 'You are not allowed to install plugins on this site.', 'foodica' ),
+                                                        'error_activate'    => __( 'You are not allowed to activate plugins on this site.', 'foodica' ),
+                                                        'error_files'       => __( 'WordPress could not write the plugin files here.', 'foodica' ),
+                                                        'works_with'        => __( 'Works with', 'foodica' ),
+                                                        'learn_more'        => __( 'Learn more about AI Connect', 'foodica' ),
+                                                        'unsupported'       => __( 'AI features need WordPress 6.9 or newer.', 'foodica' ),
+                                                    ),
+                                                )
+                                            );
+                                        }
+                                        ?>
+
                                         <h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Customize & Configure', 'foodica' ); ?></h3>
 
                                             <div class="wpz-grid-wrap">

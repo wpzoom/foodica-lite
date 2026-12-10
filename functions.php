@@ -25,6 +25,11 @@ require FOODICA_THEME_DIR . 'inc/customizer/class-foodica-customizer-control-bas
 require FOODICA_THEME_DIR . 'inc/customizer/class-foodica-customizer.php';
 
 /**
+ * WPZOOM AI Connect installer: one-click install of the recommended AI Connect plugin from the theme dashboard.
+ */
+require_once FOODICA_THEME_DIR . 'inc/classes/class-wpzoom-ai-connect-installer.php';
+
+/**
  * Load Jetpack plugin enhancement file to display admin notices.
  */
 require get_template_directory() . '/inc/jetpack/plugin-enhancements.php';
