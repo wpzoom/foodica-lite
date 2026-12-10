@@ -201,17 +201,16 @@ class Foodica_Theme_Plugin_Enhancements {
 	 * by the theme and whether an admin notice is necessary or not.
 	 */
 	function set_plugin_status() {
-		// Get the names of the installed plugins.
-		$installed_plugin_names = wp_list_pluck( get_plugins(), 'Name' );
-
 		foreach ( $this->plugins as $key => $plugin ) {
 
-			// Determine whether a plugin is installed.
-			if ( in_array( $plugin['name'], $installed_plugin_names ) ) {
+			// Find the plugin by its folder: plugin names change (Jetpack is now just "Jetpack").
+			$plugin_file = $this->get_plugin_file( $plugin['slug'] );
+
+			if ( $plugin_file ) {
 
 				// Determine whether the plugin is active. If yes, remove if from
 				// the array containing the plugin enhancements.
-				if ( is_plugin_active( array_search( $plugin['name'], $installed_plugin_names ) ) ) {
+				if ( is_plugin_active( $plugin_file ) ) {
 					unset( $this->plugins[ $key ] );
 				} // Set the plugin status as to-activate.
 				else {
@@ -225,6 +224,22 @@ class Foodica_Theme_Plugin_Enhancements {
 				$this->display_notice = true;
 			}
 		}
+	}
+
+	/**
+	 * The main file of an installed plugin, found by its folder name.
+	 *
+	 * @param string $slug Plugin folder, e.g. "jetpack".
+	 * @return string|false Plugin file relative to the plugins folder, or false if not installed.
+	 */
+	function get_plugin_file( $slug ) {
+		foreach ( array_keys( get_plugins() ) as $path ) {
+			if ( 0 === strpos( $path, $slug . '/' ) ) {
+				return $path;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -333,15 +348,8 @@ class Foodica_Theme_Plugin_Enhancements {
 	 * @param string $slug Plugin slug; determines which plugin to activate.
 	 */
 	function plugin_activate_url( $slug ) {
-		// Find the path to the plugin.
-		$plugin_paths = array_keys( get_plugins() );
-		$plugin_path  = false;
-
-		foreach ( $plugin_paths as $path ) {
-			if ( preg_match( '|^' . $slug .'|', $path ) ) {
-				$plugin_path = $path;
-			}
-		}
+		// Find the path to the plugin (not a look-alike such as jetpack-boost).
+		$plugin_path = $this->get_plugin_file( $slug );
 
 		if ( ! $plugin_path ) {
 			return false;
