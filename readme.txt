@@ -29,6 +29,9 @@ After installing and activating the Jetpack plugin follow these steps:
 
 == Changelog ==
 
+= Unreleased =
+* New: "Edit with AI" on the theme dashboard, and WPZOOM AI Connect first in the recommended plugins
+
 = 1.4.0 =
 * New: a Foodica menu in the dashboard with the theme dashboard, Import Demo, Recommended Plugins and Customize (the page under Appearance moved here)
 * New: Import Demo imports the Foodica Lite demo (posts, pages, menus, widgets) with the free Inspiro Starter Sites plugin, which can be installed from that page
