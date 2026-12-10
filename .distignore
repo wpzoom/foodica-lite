@@ -1,0 +1,17 @@
+.claude
+.distignore
+.git
+.github
+.gitattributes
+.gitignore
+.wordpress-org
+.DS_Store
+Gruntfile.js
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpstan.neon.dist
+node_modules
+scss
+vendor
