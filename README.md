@@ -1,7 +1,7 @@
 # Foodica Lite #
 **Contributors:** [WPZOOM](https://profiles.wordpress.org/WPZOOM)  
 **Requires at least:** 5.2  
-**Tested up to:** 7.1  
+**Tested up to:** 7.2  
 **Version:** 1.2.0  
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
@@ -92,10 +92,6 @@ Foodica bundles the following third-party resources:
 *  Flickity, Copyright (C) 2012-2018 MetaFizzy https://flickity.metafizzy.co/
    License: GNU GPL License 3.0
    License URL: https://www.gnu.org/licenses/gpl-3.0.html
-
-*  FitVids (https://github.com/davatron5000/FitVids.js)
-   License: WTFPL license
-   Lincese URL: http://sam.zoy.org/wtfpl/
 
 *  SlickNav (http://slicknav.io/)
    Licnese: MIT license

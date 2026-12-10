@@ -1,9 +1,9 @@
 === Foodica ===
 Contributors: WPZOOM
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.4.0
+Version: 1.4.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Tags: two-columns, three-columns, right-sidebar, grid-layout, custom-background, custom-colors, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, threaded-comments, translation-ready, blog, e-commerce, food-and-drink, rtl-language-support
@@ -28,6 +28,13 @@ After installing and activating the Jetpack plugin follow these steps:
 2. Check additional settings in Customizer > Featured Content
 
 == Changelog ==
+
+= 1.4.1 =
+* New: site title and tagline fonts matching Foodica PRO (new installs)
+* Improved: responsive videos without the FitVids script
+* Fixed: Jetpack notice showing when Jetpack is already installed
+* Fixed: the "Get started here" link on an empty blog showing as code
+* Improvements for WordPress 7.2
 
 = 1.4.0 =
 * New: a Foodica menu in the dashboard with the theme dashboard, Import Demo, Recommended Plugins and Customize (the page under Appearance moved here)
@@ -169,10 +176,6 @@ Copyright: 2020 Ari Stathopoulos, WordPress Themes Team
 *  Flickity, Copyright (C) 2012-2018 MetaFizzy https://flickity.metafizzy.co/
    License: GNU GPL License 3.0
    License URL: https://www.gnu.org/licenses/gpl-3.0.html
-
-*  FitVids (https://github.com/davatron5000/FitVids.js)
-   License: WTFPL license
-   License URL: http://sam.zoy.org/wtfpl/
 
 *  SlickNav (http://slicknav.io/)
    License: MIT license

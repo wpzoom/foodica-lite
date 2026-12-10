@@ -11,8 +11,16 @@
 
     <?php if ( is_home() && current_user_can( 'publish_posts' ) ) : ?>
 
-        <?php /* translators: %s: link to new post page */ ?>
-        <p><?php printf( esc_html__( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'foodica' ), esc_url( admin_url( 'post-new.php' ) ) ); ?></p>
+        <p><?php
+            printf(
+                wp_kses(
+                    /* translators: %s: link to new post page */
+                    __( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'foodica' ),
+                    array( 'a' => array( 'href' => array() ) )
+                ),
+                esc_url( admin_url( 'post-new.php' ) )
+            );
+        ?></p>
 
     <?php elseif ( is_search() ) : ?>
 

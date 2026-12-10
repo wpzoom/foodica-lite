@@ -212,8 +212,6 @@ function foodica_enqueue_scripts() {
         wp_enqueue_script( 'flickity', get_template_directory_uri() . '/assets/js/flickity.pkgd.min.js', array(), wp_get_theme()->get( 'Version' ), true );
     }
 
-    wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/assets/js/foodica-jquery.fitvids.js', array( 'jquery' ), wp_get_theme()->get( 'Version' ), true );
-
     wp_enqueue_script( 'superfish', get_template_directory_uri() . '/assets/js/superfish.min.js', array( 'jquery' ), wp_get_theme()->get( 'Version' ), true );
 
     wp_enqueue_script( 'foodica-search_button', get_template_directory_uri() . '/assets/js/foodica-search_button.js', array(), wp_get_theme()->get( 'Version' ), true );

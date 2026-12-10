@@ -50,9 +50,35 @@
 
 
         /**
-         * FitVids - Responsive Videos in posts
+         * Responsive videos in posts.
+         *
+         * Block embeds (.wp-has-aspect-ratio) are sized by WordPress core through
+         * the 'responsive-embeds' theme support, so they are skipped here. This
+         * only handles videos core leaves alone: classic editor embeds and
+         * iframes pasted as HTML. Each one keeps the ratio of its own
+         * width/height attributes, falling back to 16:9.
          */
-        $(".entry-content, .cover").fitVids();
+        document.querySelectorAll(
+            '.entry-content iframe[src*="youtube.com"],' +
+            '.entry-content iframe[src*="youtube-nocookie.com"],' +
+            '.entry-content iframe[src*="player.vimeo.com"]'
+        ).forEach(function (iframe) {
+            if (iframe.closest('.wp-has-aspect-ratio')) {
+                return;
+            }
+
+            var width = iframe.getAttribute('width') || '';
+            var height = iframe.getAttribute('height') || '';
+            var ratio = '16 / 9';
+
+            if (/^\d+$/.test(width) && /^\d+$/.test(height) && parseInt(height, 10) > 0) {
+                ratio = width + ' / ' + height;
+            }
+
+            iframe.style.width = '100%';
+            iframe.style.height = 'auto';
+            iframe.style.aspectRatio = ratio;
+        });
 
 
         /**
